@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COSCUP Footer - Style 1: Clean Light</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      background: #fafafa;
+      color: #333;
+    }
+    a { color: inherit; text-decoration: none; transition: color 0.2s; }
+
+    /* Demo content */
+    .demo {
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .demo h1 { font-size: 3rem; font-weight: 700; color: #222; }
+    .demo p { color: #999; margin-top: 0.5rem; }
+    .demo .back { margin-top: 2rem; color: #3b9838; font-size: 0.9rem; }
+    .demo .back:hover { text-decoration: underline; }
+
+    /* ===== FOOTER STYLE 1: CLEAN LIGHT ===== */
+    .footer-clean {
+      background: #ffffff;
+      border-top: 1px solid #e8e8e8;
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-brand h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: #888;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #3b9838;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 0.7rem;
+    }
+    .footer-col li a {
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .footer-col li a:hover {
+      color: #3b9838;
+    }
+
+    /* Social row */
+    .footer-social {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      transition: all 0.2s;
+    }
+    .footer-social a:hover {
+      background: #3b9838;
+      color: #fff;
+    }
+    .footer-social svg { width: 16px; height: 16px; }
+
+    /* Bottom bar */
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom .past-years {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .footer-bottom .past-years a {
+      font-size: 0.75rem;
+      color: #aaa;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      transition: all 0.15s;
+    }
+    .footer-bottom .past-years a:hover {
+      color: #3b9838;
+      background: rgba(59,152,56,0.06);
+    }
+    .footer-bottom .copy {
+      font-size: 0.75rem;
+      color: #bbb;
+    }
+
+    /* Sponsor strip */
+    .sponsor-strip {
+      background: #f5f5f5;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid #e8e8e8;
+    }
+    .sponsor-strip-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .sponsor-strip h3 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #aaa;
+      margin-bottom: 1.5rem;
+    }
+    .sponsor-logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .sponsor-logo {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      font-size: 0.8rem;
+      color: #999;
+      transition: all 0.2s;
+    }
+    .sponsor-logo:hover {
+      border-color: #3b9838;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <h1>Clean Light</h1>
+    <p>Style 01 - 乾淨明亮的極簡白色風格</p>
+    <a class="back" href="index.html">← 返回總覽</a>
+  </main>
+
+  <section class="sponsor-strip">
+    <div class="sponsor-strip-inner">
+      <h3>贊助夥伴 Sponsors</h3>
+      <div class="sponsor-logos">
+        <div class="sponsor-logo">Gold Sponsor A</div>
+        <div class="sponsor-logo">Gold Sponsor B</div>
+        <div class="sponsor-logo">Gold Sponsor C</div>
+        <div class="sponsor-logo">Silver Sponsor A</div>
+        <div class="sponsor-logo">Silver Sponsor B</div>
+        <div class="sponsor-logo">Bronze Sponsor</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-clean">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h2>COSCUP 2025</h2>
+        <p>Conference for Open Source Coders, Users, and Promoters — 亞洲最大開源年會，由社群自發舉辦。</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/coscup/" target="_blank" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://twitter.com/coscup" target="_blank" title="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://www.youtube.com/user/thecoscup" target="_blank" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://t.me/coscupchat" target="_blank" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a href="https://floss.social/@COSCUP" target="_blank" title="Mastodon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.547c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054 19.648 19.648 0 0 0 4.636.536c.374 0 .748 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545z"/></svg></a>
+          <a href="https://www.linkedin.com/company/coscup-tw/" target="_blank" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>聯絡我們</h3>
+        <ul>
+          <li><a href="mailto:attendee@coscup.org">會眾服務</a></li>
+          <li><a href="mailto:sponsorship@coscup.org">贊助合作</a></li>
+          <li><a href="mailto:program@coscup.org">議程投稿</a></li>
+          <li><a href="mailto:marketing@coscup.org">行銷方案</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>資源</h3>
+        <ul>
+          <li><a href="https://blog.coscup.org/" target="_blank">Blog</a></li>
+          <li><a href="https://secretary.coscup.org/subscribe/coscup" target="_blank">訂閱電子報</a></li>
+          <li><a href="https://coscup.org/2024/" target="_blank">COSCUP 2024</a></li>
+          <li><a href="https://www.flickr.com/photos/coscup/" target="_blank">活動照片</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>社群</h3>
+        <ul>
+          <li><a href="https://www.facebook.com/coscup/" target="_blank">Facebook</a></li>
+          <li><a href="https://twitter.com/coscup" target="_blank">X / Twitter</a></li>
+          <li><a href="https://t.me/coscupchat" target="_blank">Telegram</a></li>
+          <li><a href="https://floss.social/@COSCUP" target="_blank">Mastodon</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="past-years">
+        <a href="https://coscup.org/2006/">2006</a><a href="https://coscup.org/2007/">2007</a><a href="https://coscup.org/2008/">2008</a><a href="https://coscup.org/2009/">2009</a><a href="https://coscup.org/2010/">2010</a><a href="https://coscup.org/2011/">2011</a><a href="https://coscup.org/2012/">2012</a><a href="https://coscup.org/2013/">2013</a><a href="https://coscup.org/2014/">2014</a><a href="https://coscup.org/2015/">2015</a><a href="https://coscup.org/2016/">2016</a><a href="https://coscup.org/2017/">2017</a><a href="https://coscup.org/2018/">2018</a><a href="https://coscup.org/2019/">2019</a><a href="https://coscup.org/2020/">2020</a><a href="https://coscup.org/2021/">2021</a><a href="https://coscup.org/2022/">2022</a><a href="https://coscup.org/2023/">2023</a><a href="https://coscup.org/2024/">2024</a>
+      </div>
+      <span class="copy">COSCUP 2025</span>
+    </div>
+  </footer>
+</body>
+</html>

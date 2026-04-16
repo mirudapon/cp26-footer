@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COSCUP Footer 風格展示</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: #0a0a1a;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #3b9838, #6dd5ed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: #8a8aa0;
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      width: 100%;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: #e0e0e0;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #3b9838;
+      background: rgba(59,152,56,0.08);
+      box-shadow: 0 8px 30px rgba(59,152,56,0.15);
+    }
+    .card .num {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .card h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.85rem; color: #8a8aa0; line-height: 1.6; }
+    .card:nth-child(1) .num { color: #3b9838; }
+    .card:nth-child(2) .num { color: #6dd5ed; }
+    .card:nth-child(3) .num { color: #ffd700; }
+    .card:nth-child(4) .num { color: #f472b6; }
+    .card:nth-child(5) .num { color: #a78bfa; }
+    .card:nth-child(6) .num { color: #fb923c; }
+
+    .original {
+      margin-top: 1rem;
+      opacity: 0.5;
+      font-size: 0.85rem;
+    }
+    .original a { color: #3b9838; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>COSCUP Footer Gallery</h1>
+  <p class="subtitle">6 種不同風格的 Footer 設計</p>
+  <div class="grid">
+    <a class="card" href="style1-clean.html">
+      <span class="num">01</span>
+      <h2>Clean Light</h2>
+      <p>乾淨明亮的白色極簡風格，大量留白搭配淡色分隔線</p>
+    </a>
+    <a class="card" href="style2-glass.html">
+      <span class="num">02</span>
+      <h2>Glassmorphism</h2>
+      <p>毛玻璃半透明效果，搭配漸層背景與柔和光暈</p>
+    </a>
+    <a class="card" href="style3-terminal.html">
+      <span class="num">03</span>
+      <h2>Retro Terminal</h2>
+      <p>復古終端機風格，綠色字體搭配掃描線動畫效果</p>
+    </a>
+    <a class="card" href="style4-gradient.html">
+      <span class="num">04</span>
+      <h2>Vivid Gradient</h2>
+      <p>大膽鮮豔的漸層配色，卡片式佈局搭配流體動畫</p>
+    </a>
+    <a class="card" href="style5-neon.html">
+      <span class="num">05</span>
+      <h2>Neon Cyberpunk</h2>
+      <p>賽博龐克霓虹燈風格，發光邊框搭配科幻感排版</p>
+    </a>
+    <a class="card" href="style.css" onclick="event.preventDefault(); window.location.href='style0-original.html';">
+      <span class="num">00</span>
+      <h2>Original Dark</h2>
+      <p>原始深色版本，經典 COSCUP 配色</p>
+    </a>
+  </div>
+</body>
+</html>

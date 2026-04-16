@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COSCUP Footer - Style 5: Neon Cyberpunk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: #0a0014;
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; transition: all 0.3s; }
+
+    .demo {
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .demo h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: #ff00ff;
+      text-shadow: 0 0 20px rgba(255,0,255,0.5), 0 0 40px rgba(255,0,255,0.2);
+    }
+    .demo p { color: rgba(255,255,255,0.3); margin-top: 0.5rem; }
+    .demo .back { margin-top: 2rem; color: #00ffff; font-size: 0.9rem; opacity: 0.7; }
+    .demo .back:hover { opacity: 1; text-shadow: 0 0 10px rgba(0,255,255,0.5); }
+
+    /* ===== FOOTER STYLE 5: NEON CYBERPUNK ===== */
+    .footer-neon {
+      position: relative;
+      background: #0a0014;
+      padding: 0 2rem 3rem;
+      overflow: hidden;
+    }
+
+    /* Grid background */
+    .footer-neon::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        linear-gradient(rgba(255,0,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,0,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 0;
+    }
+
+    .neon-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Neon divider */
+    .neon-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff00ff, #00ffff, #ff00ff, transparent);
+      margin-bottom: 3rem;
+      box-shadow: 0 0 10px rgba(255,0,255,0.5), 0 0 20px rgba(0,255,255,0.3);
+    }
+
+    /* Brand */
+    .neon-brand {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .neon-brand h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0,255,255,0.5), 0 0 30px rgba(0,255,255,0.2);
+      letter-spacing: 0.15em;
+    }
+    .neon-brand p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Neon panels */
+    .neon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .neon-panel {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid;
+      border-radius: 4px;
+      padding: 1.5rem;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .neon-panel:nth-child(1) {
+      border-color: rgba(255,0,255,0.3);
+    }
+    .neon-panel:nth-child(2) {
+      border-color: rgba(0,255,255,0.3);
+    }
+    .neon-panel:nth-child(3) {
+      border-color: rgba(0,255,136,0.3);
+    }
+    .neon-panel:nth-child(1):hover {
+      border-color: #ff00ff;
+      box-shadow: 0 0 15px rgba(255,0,255,0.2), inset 0 0 15px rgba(255,0,255,0.05);
+    }
+    .neon-panel:nth-child(2):hover {
+      border-color: #00ffff;
+      box-shadow: 0 0 15px rgba(0,255,255,0.2), inset 0 0 15px rgba(0,255,255,0.05);
+    }
+    .neon-panel:nth-child(3):hover {
+      border-color: #00ff88;
+      box-shadow: 0 0 15px rgba(0,255,136,0.2), inset 0 0 15px rgba(0,255,136,0.05);
+    }
+
+    .neon-panel h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+    }
+    .neon-panel:nth-child(1) h4 { color: #ff00ff; text-shadow: 0 0 8px rgba(255,0,255,0.4); }
+    .neon-panel:nth-child(2) h4 { color: #00ffff; text-shadow: 0 0 8px rgba(0,255,255,0.4); }
+    .neon-panel:nth-child(3) h4 { color: #00ff88; text-shadow: 0 0 8px rgba(0,255,136,0.4); }
+
+    .neon-panel ul { list-style: none; }
+    .neon-panel li { margin-bottom: 0.5rem; }
+    .neon-panel li a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .neon-panel li a::before {
+      content: '>';
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      opacity: 0.4;
+    }
+    .neon-panel:nth-child(1) li a:hover { color: #ff00ff; text-shadow: 0 0 6px rgba(255,0,255,0.3); }
+    .neon-panel:nth-child(2) li a:hover { color: #00ffff; text-shadow: 0 0 6px rgba(0,255,255,0.3); }
+    .neon-panel:nth-child(3) li a:hover { color: #00ff88; text-shadow: 0 0 6px rgba(0,255,136,0.3); }
+
+    /* Sponsor section */
+    .neon-sponsors {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.01);
+    }
+    .neon-sponsors h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.25);
+      margin-bottom: 1.2rem;
+    }
+    .neon-sponsor-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .neon-sponsor-chip {
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(255,0,255,0.15);
+      border-radius: 2px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      transition: all 0.3s;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.05em;
+    }
+    .neon-sponsor-chip:hover {
+      border-color: #ff00ff;
+      color: #ff00ff;
+      box-shadow: 0 0 10px rgba(255,0,255,0.2);
+      text-shadow: 0 0 5px rgba(255,0,255,0.4);
+    }
+
+    /* Social icons */
+    .neon-social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .neon-social a {
+      width: 44px; height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(0,255,255,0.2);
+      color: rgba(0,255,255,0.4);
+      clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+      background: rgba(0,255,255,0.03);
+      transition: all 0.3s;
+    }
+    .neon-social a:hover {
+      color: #00ffff;
+      border-color: #00ffff;
+      background: rgba(0,255,255,0.1);
+      box-shadow: 0 0 15px rgba(0,255,255,0.3);
+    }
+    .neon-social svg { width: 16px; height: 16px; }
+
+    /* Subscribe */
+    .neon-subscribe {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .neon-subscribe a {
+      display: inline-block;
+      padding: 0.7rem 2rem;
+      border: 1px solid #00ff88;
+      color: #00ff88;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      background: rgba(0,255,136,0.05);
+      transition: all 0.3s;
+    }
+    .neon-subscribe a:hover {
+      background: rgba(0,255,136,0.15);
+      box-shadow: 0 0 20px rgba(0,255,136,0.3);
+      color: #00ff88;
+    }
+
+    /* Past years */
+    .neon-past {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .neon-past-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.2rem;
+    }
+    .neon-past-links a {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.15);
+      padding: 0.2rem 0.5rem;
+      letter-spacing: 0.05em;
+    }
+    .neon-past-links a:hover {
+      color: #ff00ff;
+      text-shadow: 0 0 5px rgba(255,0,255,0.4);
+    }
+
+    @media (max-width: 768px) {
+      .neon-grid { grid-template-columns: 1fr; }
+      .neon-brand h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <h1>NEON</h1>
+    <p>Style 05 - 賽博龐克霓虹燈風格</p>
+    <a class="back" href="index.html">← 返回總覽</a>
+  </main>
+
+  <footer class="footer-neon">
+    <div class="neon-inner">
+
+      <div class="neon-divider"></div>
+
+      <div class="neon-brand">
+        <h2>COSCUP</h2>
+        <p>CONFERENCE FOR OPEN SOURCE CODERS, USERS, AND PROMOTERS // 2025</p>
+      </div>
+
+      <div class="neon-grid">
+        <div class="neon-panel">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:attendee@coscup.org">會眾服務 Attendee</a></li>
+            <li><a href="mailto:sponsorship@coscup.org">贊助合作 Sponsorship</a></li>
+            <li><a href="mailto:program@coscup.org">議程投稿 Program</a></li>
+            <li><a href="mailto:marketing@coscup.org">行銷方案 Marketing</a></li>
+          </ul>
+        </div>
+        <div class="neon-panel">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="https://blog.coscup.org/" target="_blank">Blog</a></li>
+            <li><a href="https://coscup.medium.com/" target="_blank">Medium</a></li>
+            <li><a href="https://www.flickr.com/photos/coscup/" target="_blank">Flickr Photos</a></li>
+            <li><a href="https://www.youtube.com/user/thecoscup" target="_blank">YouTube</a></li>
+          </ul>
+        </div>
+        <div class="neon-panel">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://www.facebook.com/coscup/" target="_blank">Facebook</a></li>
+            <li><a href="https://twitter.com/coscup" target="_blank">X / Twitter</a></li>
+            <li><a href="https://t.me/coscupchat" target="_blank">Telegram</a></li>
+            <li><a href="https://floss.social/@COSCUP" target="_blank">Mastodon</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="neon-subscribe">
+        <a href="https://secretary.coscup.org/subscribe/coscup" target="_blank">Subscribe Newsletter</a>
+      </div>
+
+      <div class="neon-sponsors">
+        <h3>// Sponsors</h3>
+        <div class="neon-sponsor-row">
+          <div class="neon-sponsor-chip">GOLD-A</div>
+          <div class="neon-sponsor-chip">GOLD-B</div>
+          <div class="neon-sponsor-chip">GOLD-C</div>
+          <div class="neon-sponsor-chip">SILVER-A</div>
+          <div class="neon-sponsor-chip">SILVER-B</div>
+          <div class="neon-sponsor-chip">BRONZE-A</div>
+          <div class="neon-sponsor-chip">FRIEND-A</div>
+          <div class="neon-sponsor-chip">FRIEND-B</div>
+        </div>
+      </div>
+
+      <div class="neon-social">
+        <a href="https://www.facebook.com/coscup/" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="https://twitter.com/coscup" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.youtube.com/user/thecoscup" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://t.me/coscupchat" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+        <a href="https://floss.social/@COSCUP" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.547c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054 19.648 19.648 0 0 0 4.636.536c.374 0 .748 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545z"/></svg></a>
+        <a href="https://www.linkedin.com/company/coscup-tw/" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      </div>
+
+      <div class="neon-past">
+        <div class="neon-past-links">
+          <a href="https://coscup.org/2006/">2006</a><a href="https://coscup.org/2007/">2007</a><a href="https://coscup.org/2008/">2008</a><a href="https://coscup.org/2009/">2009</a><a href="https://coscup.org/2010/">2010</a><a href="https://coscup.org/2011/">2011</a><a href="https://coscup.org/2012/">2012</a><a href="https://coscup.org/2013/">2013</a><a href="https://coscup.org/2014/">2014</a><a href="https://coscup.org/2015/">2015</a><a href="https://coscup.org/2016/">2016</a><a href="https://coscup.org/2017/">2017</a><a href="https://coscup.org/2018/">2018</a><a href="https://coscup.org/2019/">2019</a><a href="https://coscup.org/2020/">2020</a><a href="https://coscup.org/2021/">2021</a><a href="https://coscup.org/2022/">2022</a><a href="https://coscup.org/2023/">2023</a><a href="https://coscup.org/2024/">2024</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>

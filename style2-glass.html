@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COSCUP Footer - Style 2: Glassmorphism</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #0c1445 0%, #1a3a5c 40%, #0d4a3f 70%, #0c1445 100%);
+      color: #e8eaf6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; transition: all 0.3s; }
+
+    .demo {
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .demo h1 { font-size: 3rem; font-weight: 700; color: #fff; }
+    .demo p { color: rgba(255,255,255,0.5); margin-top: 0.5rem; }
+    .demo .back { margin-top: 2rem; color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+    .demo .back:hover { color: #fff; }
+
+    /* ===== FOOTER STYLE 2: GLASSMORPHISM ===== */
+    .footer-glass {
+      position: relative;
+      padding: 0 1.5rem 2rem;
+    }
+
+    /* Floating orbs for background effect */
+    .footer-glass::before,
+    .footer-glass::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+    }
+    .footer-glass::before {
+      width: 400px; height: 400px;
+      background: rgba(59, 152, 56, 0.2);
+      top: -100px; left: 10%;
+    }
+    .footer-glass::after {
+      width: 350px; height: 350px;
+      background: rgba(109, 213, 237, 0.15);
+      bottom: -50px; right: 10%;
+    }
+
+    .glass-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Glass panels */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Sponsor panel */
+    .glass-sponsors h3 {
+      text-align: center;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1.5rem;
+    }
+    .sponsor-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+    .sponsor-chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 0.8rem 1.2rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      transition: all 0.3s;
+    }
+    .sponsor-chip:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(59,152,56,0.5);
+      color: #fff;
+    }
+
+    /* Main footer panel */
+    .glass-main {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .glass-brand h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #3b9838, #6dd5ed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-brand p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+    }
+
+    .glass-col h4 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1rem;
+    }
+    .glass-col ul {
+      list-style: none;
+    }
+    .glass-col li {
+      margin-bottom: 0.6rem;
+    }
+    .glass-col li a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .glass-col li a:hover {
+      color: #6dd5ed;
+    }
+    .glass-col li a .dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: rgba(59,152,56,0.6);
+      flex-shrink: 0;
+    }
+
+    /* Social icons */
+    .glass-social {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .glass-social a {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+    }
+    .glass-social a:hover {
+      background: rgba(59,152,56,0.2);
+      border-color: rgba(59,152,56,0.4);
+      color: #6dd5ed;
+      transform: translateY(-2px);
+    }
+    .glass-social svg { width: 16px; height: 16px; }
+
+    /* Bottom bar */
+    .glass-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0 0.5rem;
+    }
+    .glass-bottom .past {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem;
+    }
+    .glass-bottom .past a {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.25);
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+    }
+    .glass-bottom .past a:hover {
+      color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.06);
+    }
+    .glass-bottom span {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.2);
+    }
+
+    @media (max-width: 768px) {
+      .glass-main {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .glass-panel { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <h1>Glassmorphism</h1>
+    <p>Style 02 - 毛玻璃半透明效果</p>
+    <a class="back" href="index.html">← 返回總覽</a>
+  </main>
+
+  <footer class="footer-glass">
+    <div class="glass-container">
+
+      <div class="glass-panel glass-sponsors">
+        <h3>贊助夥伴 Sponsors</h3>
+        <div class="sponsor-row">
+          <div class="sponsor-chip">Gold Sponsor A</div>
+          <div class="sponsor-chip">Gold Sponsor B</div>
+          <div class="sponsor-chip">Gold Sponsor C</div>
+          <div class="sponsor-chip">Silver Sponsor A</div>
+          <div class="sponsor-chip">Silver Sponsor B</div>
+          <div class="sponsor-chip">Bronze Sponsor</div>
+          <div class="sponsor-chip">Friend A</div>
+          <div class="sponsor-chip">Friend B</div>
+        </div>
+      </div>
+
+      <div class="glass-panel glass-main">
+        <div class="glass-brand">
+          <h2>COSCUP 2025</h2>
+          <p>Conference for Open Source Coders, Users, and Promoters — 亞洲最大開源年會</p>
+          <div class="glass-social">
+            <a href="https://www.facebook.com/coscup/" target="_blank" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="https://twitter.com/coscup" target="_blank" title="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.youtube.com/user/thecoscup" target="_blank" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            <a href="https://t.me/coscupchat" target="_blank" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+            <a href="https://floss.social/@COSCUP" target="_blank" title="Mastodon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.547c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054 19.648 19.648 0 0 0 4.636.536c.374 0 .748 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545z"/></svg></a>
+          </div>
+        </div>
+
+        <div class="glass-col">
+          <h4>聯絡我們</h4>
+          <ul>
+            <li><a href="mailto:attendee@coscup.org"><span class="dot"></span>會眾服務</a></li>
+            <li><a href="mailto:sponsorship@coscup.org"><span class="dot"></span>贊助合作</a></li>
+            <li><a href="mailto:program@coscup.org"><span class="dot"></span>議程投稿</a></li>
+            <li><a href="mailto:marketing@coscup.org"><span class="dot"></span>行銷方案</a></li>
+          </ul>
+        </div>
+
+        <div class="glass-col">
+          <h4>資源連結</h4>
+          <ul>
+            <li><a href="https://blog.coscup.org/" target="_blank"><span class="dot"></span>Blog</a></li>
+            <li><a href="https://secretary.coscup.org/subscribe/coscup" target="_blank"><span class="dot"></span>訂閱電子報</a></li>
+            <li><a href="https://www.flickr.com/photos/coscup/" target="_blank"><span class="dot"></span>Flickr 相簿</a></li>
+            <li><a href="https://coscup.medium.com/" target="_blank"><span class="dot"></span>Medium</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass-bottom">
+        <div class="past">
+          <a href="https://coscup.org/2006/">2006</a><a href="https://coscup.org/2007/">2007</a><a href="https://coscup.org/2008/">2008</a><a href="https://coscup.org/2009/">2009</a><a href="https://coscup.org/2010/">2010</a><a href="https://coscup.org/2011/">2011</a><a href="https://coscup.org/2012/">2012</a><a href="https://coscup.org/2013/">2013</a><a href="https://coscup.org/2014/">2014</a><a href="https://coscup.org/2015/">2015</a><a href="https://coscup.org/2016/">2016</a><a href="https://coscup.org/2017/">2017</a><a href="https://coscup.org/2018/">2018</a><a href="https://coscup.org/2019/">2019</a><a href="https://coscup.org/2020/">2020</a><a href="https://coscup.org/2021/">2021</a><a href="https://coscup.org/2022/">2022</a><a href="https://coscup.org/2023/">2023</a><a href="https://coscup.org/2024/">2024</a>
+        </div>
+        <span>COSCUP 2025</span>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>
